@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visual Arts Portfolio — John Cedie M. Rocapor</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --rust: #c94b2c;
+    --gold: #d4a843;
+    --teal: #2a6e7c;
+    --muted: #7a7068;
+    --rule: #d0c9bc;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.75rem 2.5rem;
+    background: var(--ink);
+    border-bottom: 3px solid var(--rust);
+  }
+  nav .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.15em;
+    color: var(--paper);
+  }
+  nav .logo span { color: var(--rust); }
+  nav ul { list-style: none; display: flex; gap: 1.8rem; }
+  nav ul a {
+    color: var(--paper);
+    text-decoration: none;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  nav ul a:hover { opacity: 1; color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 8vw 80px;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::after {
+    content: 'GE ELEC 3';
+    position: absolute; bottom: -0.2em; right: -0.05em;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(6rem, 18vw, 18rem);
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1.2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 10vw, 9rem);
+    line-height: 0.9;
+    color: var(--paper);
+    letter-spacing: 0.04em;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-name em {
+    font-style: normal;
+    -webkit-text-stroke: 1.5px var(--paper);
+    color: transparent;
+  }
+  .hero-sub {
+    margin-top: 1.8rem;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-meta {
+    margin-top: 0.5rem;
+    display: flex; gap: 2rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+  .hero-meta span {
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .hero-scroll {
+    margin-top: 4rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.6rem;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+  .hero-scroll::before {
+    content: '';
+    display: block; width: 40px; height: 1px;
+    background: var(--rust);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 8vw; }
+
+  .section-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+  .rule {
+    width: 60px; height: 3px;
+    background: var(--rust);
+    margin: 1.2rem 0 2.5rem;
+  }
+
+  /* ── ARTIST STATEMENT ── */
+  #statement {
+    background: var(--teal);
+    color: var(--paper);
+  }
+  #statement .section-title { color: var(--paper); }
+  #statement .section-label { color: var(--gold); }
+  #statement .rule { background: var(--gold); }
+  .statement-body {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    line-height: 1.8;
+    max-width: 760px;
+  }
+  .statement-sig {
+    margin-top: 2.5rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    opacity: 0.6;
+    text-transform: uppercase;
+  }
+
+  /* ── MODULE GRID ── */
+  #portfolio { background: var(--paper); }
+  .module-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2px;
+  }
+  .module-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    aspect-ratio: 4/3;
+    cursor: pointer;
+  }
+  .module-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(.16,1,.3,1), filter 0.4s;
+    filter: grayscale(20%);
+  }
+  .module-card:hover img {
+    transform: scale(1.06);
+    filter: grayscale(0%);
+  }
+  .module-card .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(13,13,13,0.92) 0%, transparent 60%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 1.4rem 1.6rem;
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .module-card:hover .overlay { opacity: 1; }
+  .module-card .overlay .mod-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--rust);
+    margin-bottom: 0.3rem;
+  }
+  .module-card .overlay .mod-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--paper);
+    line-height: 1.2;
+  }
+  /* Featured large card */
+  .module-card.featured {
+    grid-column: span 2;
+    aspect-ratio: 16/7;
+  }
+  
+  
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--rust);
+    color: var(--paper);
+    text-align: center;
+  }
+  #contact .section-title { color: var(--paper); font-size: clamp(2.5rem, 6vw, 5rem); }
+  #contact .rule { background: var(--paper); margin: 1.2rem auto 2.5rem; }
+  .contact-info {
+    display: flex; flex-direction: column; gap: 0.5rem;
+    align-items: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    opacity: 0.85;
+  }
+  .contact-info a { color: var(--paper); }
+
+  /* ── LIGHTBOX ── */
+  #lightbox {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(13,13,13,0.96);
+    z-index: 200;
+    align-items: center; justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2rem;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img {
+    max-width: min(90vw, 900px);
+    max-height: 75vh;
+    object-fit: contain;
+    border: 2px solid var(--rust);
+  }
+  #lightbox-caption {
+    font-family: 'DM Serif Display', serif;
+    color: var(--paper);
+    font-size: 1rem;
+    text-align: center;
+  }
+  #lightbox-close {
+    position: fixed; top: 1.5rem; right: 2rem;
+    font-size: 1.8rem;
+    color: var(--paper);
+    cursor: pointer;
+    background: none; border: none;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.05em;
+  }
+  #lightbox-close:hover { color: var(--rust); }
+
+  /* ── TABLE OF CONTENTS ── */
+  #toc {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  #toc .section-title { color: var(--paper); }
+  #toc .section-label { color: var(--gold); }
+  #toc .rule { background: var(--gold); }
+  .toc-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .toc-item {
+    padding: 1.2rem 1.5rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: baseline; gap: 1rem;
+    text-decoration: none;
+    color: var(--paper);
+    transition: background 0.2s;
+  }
+  .toc-item:hover { background: rgba(201,75,44,0.15); }
+  .toc-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--rust);
+    line-height: 1;
+  }
+  .toc-text {
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    opacity: 0.7;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(245,240,232,0.3);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 700px) {
+    nav ul { display: none; }
+    .module-card.featured { grid-column: span 1; aspect-ratio: 4/3; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">My Portfolio</div>
+  <ul>
+    <li><a href="#statement">Statement</a></li>
+    <li><a href="#toc">Contents</a></li>
+    <li><a href="#portfolio">Works</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow">Visual Arts Portfolio · GE ELEC 3 · Reading Visual Arts</div>
+  <h1 class="hero-name">John <em>Cedie</em><br>M. Rocapor</h1>
+  <p class="hero-sub">Bachelor of Science in Information Technology</p>
+  <div class="hero-meta">
+    <span>Block-2H</span>
+    <span>University of Eastern Pangasinan</span>
+    <span>A.Y. 2025–2026</span>
+  </div>
+  <div class="hero-scroll">Scroll to explore</div>
+</section>
+
+<!-- ARTIST STATEMENT -->
+<section id="statement">
+  <div class="section-label">01 — Artist Statement</div>
+  <h2 class="section-title">My Creative Voice</h2>
+  <div class="rule"></div>
+<p class="statement-body reveal">
+  As an IT student, I learned that art is not just about drawing but also about expressing ideas. 
+  Through this course, I explored different styles like drawing, collage, and digital design. 
+  Each activity helped me improve my creativity, patience, and attention to detail. 
+  I realized that art and technology are connected because both require planning, creativity, 
+  and problem-solving. This portfolio shows my works and how I improved in each module.
+</p>
+</section>
+
+<!-- TABLE OF CONTENTS -->
+<section id="toc">
+  <div class="section-label">02 — Index</div>
+  <h2 class="section-title">Table of Contents</h2>
+  <div class="rule"></div>
+  <div class="toc-list reveal">
+    <a class="toc-item" href="#m1"><span class="toc-num">01</span><span class="toc-text">Digital Visual World Collage</span></a>
+    <a class="toc-item" href="#m2"><span class="toc-num">02</span><span class="toc-text">Observational Drawing (7 Elements)</span></a>
+    <a class="toc-item" href="#m3"><span class="toc-num">03</span><span class="toc-text">Abstract Composition</span></a>
+    <a class="toc-item" href="#m4"><span class="toc-num">04</span><span class="toc-text">Transformation Series</span></a>
+    <a class="toc-item" href="#m5"><span class="toc-num">05</span><span class="toc-text">Filipino-Inspired Pattern Design</span></a>
+    <a class="toc-item" href="#m67"><span class="toc-num">06–07</span><span class="toc-text">Drawing or Painting Artwork</span></a>
+    <a class="toc-item" href="#m8"><span class="toc-num">08</span><span class="toc-text">Digital Poster</span></a>
+    <a class="toc-item" href="#m9"><span class="toc-num">09</span><span class="toc-text">Photo Narrative Series</span></a>
+    <a class="toc-item" href="#m10"><span class="toc-num">10</span><span class="toc-text">Infographic (IT Topic)</span></a>
+    <a class="toc-item" href="#m11"><span class="toc-num">11</span><span class="toc-text">Meme Series Creation</span></a>
+  </div>
+</section>
+
+<!-- PORTFOLIO WORKS -->
+<section id="portfolio">
+  <div class="section-label">03 — Portfolio</div>
+  <h2 class="section-title">Module Outputs</h2>
+  <div class="rule"></div>
+
+  <div class="module-grid">
+
+    <!-- M1 -->
+    <div class="module-card featured reveal" id="m1" onclick="openLB(this)">
+      <img src="module1.png" alt="Module 1">
+      <div class="overlay">
+        <div class="mod-num">Module 01</div>
+        <div class="mod-title">Digital Visual World Collage — My Virtual World</div>
+      </div>
+    </div>
+
+    <!-- M2 -->
+    <div class="module-card reveal" id="m2" onclick="openLB(this)">
+      <img src="module2.png" alt="Module 2">
+      <div class="overlay">
+        <div class="mod-num">Module 02</div>
+        <div class="mod-title">Observational Drawing — 7 Elements of Art</div>
+      </div>
+    </div>
+
+    <!-- M3 -->
+    <div class="module-card reveal" id="m3" onclick="openLB(this)">
+      <img src="module3.png" alt="Module 3">
+      <div class="overlay">
+        <div class="mod-num">Module 03</div>
+        <div class="mod-title">Abstract Composition — Paper Collage</div>
+      </div>
+    </div>
+
+    <!-- M4 -->
+    <div class="module-card reveal" id="m4" onclick="openLB(this)">
+      <img src="module4.png" alt="Module 4">
+      <div class="overlay">
+        <div class="mod-num">Module 04</div>
+        <div class="mod-title">Transformation Series — Representational · Abstract · Non-Objective</div>
+      </div>
+    </div>
+
+    <!-- M5 -->
+    <div class="module-card reveal" id="m5" onclick="openLB(this)">
+      <img src="module5.png" alt="Module 5">
+      <div class="overlay">
+        <div class="mod-num">Module 05</div>
+        <div class="mod-title">Filipino-Inspired Pattern Design</div>
+      </div>
+    </div>
+
+    <!-- M6-7 featured -->
+    <div class="module-card featured reveal" id="m67" onclick="openLB(this)">
+      <img src="module6-7.png" alt="Module 6-7">
+      <div class="overlay">
+        <div class="mod-num">Module 06–07</div>
+        <div class="mod-title">Painting Artwork — Tropical Sunset (Acrylic)</div>
+      </div>
+    </div>
+
+    <!-- M8 -->
+    <div class="module-card reveal" id="m8" onclick="openLB(this)">
+      <img src="module8.png" alt="Module 8">
+      <div class="overlay">
+        <div class="mod-num">Module 08</div>
+        <div class="mod-title">Digital Poster — Typical Day of an IT Student</div>
+      </div>
+    </div>
+
+    <!-- M9 -->
+    <div class="module-card reveal" id="m9" onclick="openLB(this)">
+      <img src="module9.jpg" alt="Module 9">
+      <div class="overlay">
+        <div class="mod-num">Module 09</div>
+        <div class="mod-title">Infographic — Stay Safe Online (Cybersecurity)</div>
+      </div>
+    </div>
+
+    <!-- M10 -->
+    <div class="module-card reveal" id="m10" onclick="openLB(this)">
+      <img src="module10.png" alt="Module 10">
+      <div class="overlay">
+        <div class="mod-num">Module 10</div>
+        <div class="mod-title">Photo Narrative — Typical Day of an IT Student</div>
+      </div>
+    </div>
+
+    <!-- M11 -->
+    <div class="module-card reveal" id="m11" onclick="openLB(this)">
+      <img src="module11.png" alt="Module 11">
+      <div class="overlay">
+        <div class="mod-num">Module 11</div>
+        <div class="mod-title">Meme Series Creation</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" style="color:rgba(245,240,232,0.6)">05 — Contact</div>
+  <h2 class="section-title">Get In Touch</h2>
+  <div class="rule"></div>
+  <div class="contact-info">
+    <span>John Cedie M. Rocapor</span>
+    <span>BS Information Technology · Block-2H</span>
+    <span>University of Eastern Pangasinan · Binalonan</span>
+    <span>GE ELEC 3 — Reading Visual Arts</span>
+  </div>
+</section>
+
+
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button id="lightbox-close" onclick="closeLB()">✕ Close</button>
+  <img id="lb-img" src="" alt="">
+  <p id="lightbox-caption"></p>
+</div>
+
+<script>
+  // Lightbox
+  function openLB(card) {
+    const img = card.querySelector('img');
+    const title = card.querySelector('.mod-title').textContent;
+    const num = card.querySelector('.mod-num').textContent;
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lightbox-caption').textContent = num + ' — ' + title;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLB() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLB();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
